@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Range: Sanjit Mathur</title>
+<meta name="description" content="Forty-four projects across seven fields, in the order they began. Explore them, or play them.">
+<style>
+:root{--bg:#fbfbfa;--ink:#1f2328;--muted:#59636e;--faint:#cdd5dd;--a:#c43e0c;--b:#85459b;--c:#2f62b5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9aa4af;--faint:#3a424c;--a:#ff8f5a;--b:#c79bd6;--c:#79a8f0;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(380px,1fr) auto;background:var(--bg);color:var(--ink);
+ font:18px/1.45 "STIX Two Text","Iowan Old Style",Charter,Georgia,serif;font-variant-numeric:lining-nums}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px 24px 6px}
+h1{font-size:25px;font-weight:500;margin:0}
+button{font:inherit;color:var(--bg);background:var(--ink);border:0;border-radius:5px;padding:7px 15px;min-height:38px;cursor:pointer}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+main{position:relative;min-height:0}
+svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+text{font:inherit;fill:var(--ink)}
+.yr{fill:var(--muted)}
+.lane,.bar{stroke:var(--faint)}
+.bar{stroke-dasharray:2 6}
+.line{fill:none;stroke:url(#h);stroke-width:2.2}
+.ghost{opacity:.3}
+.dot{fill:url(#h)}
+.up .dot{fill:var(--bg);stroke:url(#h);stroke-width:2.6}
+.halo{fill:url(#h);opacity:0;transition:opacity .25s}
+.on .halo{opacity:.28}
+footer{padding:6px 24px 22px;text-align:center;min-height:138px}
+#name{font-size:25px;margin:0;line-height:1.3}
+#name a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}
+#about{margin:3px 0 2px;font-size:20px}
+#meta{margin:0;color:var(--muted)}
+@media(max-width:640px){header,footer{padding-left:16px;padding-right:16px}h1,#name{font-size:21px}#about{font-size:18px}text{font-size:16px}}
+</style>
+</head>
+<body>
+<header><h1>Forty-four projects, seven fields</h1><button id="play" type="button">Play as music</button></header>
+<main><svg id="s" role="group" aria-label="Projects in the order they began, one row per field"></svg></main>
+<footer aria-live="polite"><p id="name"></p><p id="about"></p><p id="meta"></p></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), svg = $('s'), NS = 'http://www.w3.org/2000/svg';
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), coarse = matchMedia('(pointer: coarse)');
+let data, pts = [], notes = [], line, now = 0, timer = 0, audio, tall = false, share = [];
+const el = (n, a = {}, p = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return p.appendChild(e); };
+
+function draw() {
+  const w = svg.clientWidth, h = svg.clientHeight, n = data.projects.length;
+  if (!w || !h) return;
+  stop(); tall = w < 720;
+  svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  // Wide: time runs right and fields are rows. Narrow: time runs down and fields are columns.
+  const a0 = tall ? 190 : 256, a1 = tall ? h - 16 : w - 40, b0 = tall ? 62 : 34, b1 = tall ? w - 26 : h - 56;
+  const A = i => a0 + i * (a1 - a0) / (n - 1), B = k => b0 + k * (b1 - b0) / 6, xy = (a, b) => tall ? [b, a] : [a, b];
+  const g = el('linearGradient', {id: 'h', gradientUnits: 'userSpaceOnUse', x1: tall ? b0 : 0, x2: tall ? b1 : 0, y1: tall ? 0 : b0, y2: tall ? 0 : b1}, el('defs'));
+  [['0', 'a'], ['.5', 'b'], ['1', 'c']].forEach(([o, v]) => el('stop', {offset: o, style: `stop-color:var(--${v})`}, g));
+  data.lanes.forEach((name, k) => {
+    const [x0, y0] = xy(a0 - 12, B(k)), [x1, y1] = xy(a1 + 12, B(k));
+    el('path', {class: 'lane', d: `M${x0} ${y0}L${x1} ${y1}`});
+    const t = tall ? {transform: `translate(${x0 + 5} ${y0 - 6}) rotate(-90)`} : {x: x0 - 14, y: y0 + 6, 'text-anchor': 'end'};
+    el('text', t).textContent = name;
+  });
+  let year = '';
+  data.projects.forEach((p, i) => {
+    const y = p.date.slice(0, 4); if (y === year) return; year = y;
+    const at = i ? A(i - .5) : A(0), [x0, y0] = xy(at, b0 - 14), [x1, y1] = xy(at, b1 + 14);
+    if (i) el('path', {class: 'bar', d: `M${x0} ${y0}L${x1} ${y1}`});
+    const t = tall ? {x: 8, y: at + (i ? 16 : 6)} : {x: at + (i ? 6 : -6), y: b1 + 42};
+    el('text', {...t, class: 'yr'}).textContent = y;
+  });
+  pts = data.projects.map((p, i) => xy(A(i), B(p.lane)));
+  let d = `M${pts[0]}`;
+  for (let i = 1; i < n; i++) {
+    const p = pts[i - 1], q = pts[i], m = tall ? (p[1] + q[1]) / 2 : (p[0] + q[0]) / 2;
+    d += tall ? `C${p[0]} ${m} ${q[0]} ${m} ${q}` : `C${m} ${p[1]} ${m} ${q[1]} ${q}`;
+  }
+  el('path', {class: 'line ghost', d});
+  line = el('path', {class: 'line', d, pathLength: 1, 'stroke-dasharray': '1 1'});
+  notes = data.projects.map((p, i) => {
+    const link = el('a', {href: p.url, class: p.own ? 'own' : 'up', 'aria-label': `${p.name}: ${p.about}`}), [x, y] = pts[i];
+    el('circle', {class: 'halo', cx: x, cy: y, r: 19}, link);
+    el('circle', {class: 'dot', cx: x, cy: y, r: p.own ? 6.5 : 5.4}, link);
+    link.addEventListener('focus', () => { if (!timer) show(i); });
+    return link;
+  });
+  show(now);
+}
+
+function show(i) {
+  notes[now]?.classList.remove('on'); now = i; notes[i].classList.add('on');
+  const p = data.projects[i], a = document.createElement('a');
+  a.href = p.url; a.textContent = p.name; $('name').replaceChildren(a);
+  $('about').textContent = p.about + '.';
+  const when = new Date(p.date + 'T00:00:00Z').toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+  $('meta').textContent = [data.lanes[p.lane], p.lang, when, p.own ? '' : 'patch for this project'].filter(Boolean).join(' · ');
+}
+
+function near(e) {
+  const r = svg.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  let best = 44, hit = -1;
+  pts.forEach(([a, b], i) => { const d = Math.hypot(a - x, b - y); if (d < best) { best = d; hit = i; } });
+  return hit;
+}
+svg.addEventListener('pointermove', e => { const i = near(e); if (i >= 0 && i !== now && !timer) show(i); });
+// On a touch screen a tap only selects, because neighbouring notes are close; the name below is the link.
+svg.addEventListener('click', e => {
+  const i = near(e), busy = timer; if (i < 0) return;
+  stop();
+  if (e.detail && (busy || i !== now || coarse.matches)) { e.preventDefault(); show(i); }
+});
+
+/* One pitch per field, from a pentatonic scale, so any order of notes sounds agreeable. */
+function ring(lane, t) {
+  const f = 220 * 2 ** ([24, 21, 19, 16, 14, 12, 9][lane] / 12);
+  for (const [k, v] of [[1, .12], [2, .04], [3, .015]]) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = f * k; o.connect(g).connect(audio.destination);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008);
+    g.gain.exponentialRampToValueAtTime(.0001, t + 1.1 / k); o.start(t); o.stop(t + 1.2);
+  }
+}
+function stop() {
+  clearTimeout(timer); timer = 0; $('play').textContent = 'Play as music';
+  if (line) { line.style.transition = ''; line.style.strokeDashoffset = 0; }
+}
+function step(i) {
+  if (i >= notes.length) return stop();
+  show(i); ring(data.projects[i].lane, audio.currentTime + .01);
+  line.style.transition = calm.matches ? '' : 'stroke-dashoffset .24s linear';
+  line.style.strokeDashoffset = 1 - share[i];
+  timer = setTimeout(step, 240, i + 1);
+}
+$('play').addEventListener('click', () => {
+  if (timer) return stop();
+  audio ??= new AudioContext(); audio.resume();
+  // The share of the line's length reached at each note, found by walking along it.
+  const L = line.getTotalLength(), N = 1500, j = tall ? 1 : 0;
+  share = pts.map(() => 1); share[0] = 0;
+  for (let i = 0, k = 1; i <= N && k < pts.length; i++) {
+    const q = line.getPointAtLength(L * i / N);
+    while (k < pts.length && (j ? q.y : q.x) >= pts[k][j] - .2) share[k++] = i / N;
+  }
+  line.style.transition = ''; line.style.strokeDashoffset = 1; $('play').textContent = 'Stop'; step(0);
+});
+fetch('projects.json').then(r => r.json()).then(d => {
+  data = d; now = d.projects.findIndex(p => p.name === 'orbitcert');
+  new ResizeObserver(draw).observe(svg);
+});
+</script>
+</body>
+</html>

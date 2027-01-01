@@ -1,0 +1,409 @@
+{
+ "lanes": [
+  "Formal proof & numerics",
+  "Language models",
+  "Learning & vision",
+  "Security & privacy",
+  "Infrastructure & data",
+  "Native software",
+  "Web & real time"
+ ],
+ "projects": [
+  {
+   "name": "File-sharing",
+   "date": "2024-08-16",
+   "lane": 6,
+   "lang": "JavaScript",
+   "about": "Browser-based file transfer between users",
+   "url": "https://github.com/IncognitoQuack/File-sharing",
+   "own": true
+  },
+  {
+   "name": "Security-focus",
+   "date": "2024-08-16",
+   "lane": 3,
+   "lang": "JavaScript",
+   "about": "Password strength and phishing checks that run in the browser",
+   "url": "https://github.com/IncognitoQuack/Security-focus-",
+   "own": true
+  },
+  {
+   "name": "Blockchain",
+   "date": "2024-08-26",
+   "lane": 3,
+   "lang": "Solidity",
+   "about": "A coin-flip smart contract and its front end",
+   "url": "https://github.com/IncognitoQuack/Blockchain",
+   "own": true
+  },
+  {
+   "name": "Face-Recognition",
+   "date": "2024-10-06",
+   "lane": 2,
+   "lang": "JavaScript",
+   "about": "Face and expression recognition in the browser",
+   "url": "https://github.com/IncognitoQuack/Face-Recognition",
+   "own": true
+  },
+  {
+   "name": "SecureChat",
+   "date": "2024-11-01",
+   "lane": 3,
+   "lang": "JavaScript",
+   "about": "Anonymous chat rooms joined by code",
+   "url": "https://github.com/IncognitoQuack/SecureChat",
+   "own": true
+  },
+  {
+   "name": "Finance-Manager",
+   "date": "2025-02-23",
+   "lane": 6,
+   "lang": "JavaScript",
+   "about": "Personal finance tracking",
+   "url": "https://github.com/IncognitoQuack/Finance-Manager",
+   "own": true
+  },
+  {
+   "name": "ScholarSuite",
+   "date": "2025-03-01",
+   "lane": 1,
+   "lang": "Python",
+   "about": "Summaries, notes and documents for academic reading",
+   "url": "https://github.com/IncognitoQuack/ScholarSuite",
+   "own": true
+  },
+  {
+   "name": "E-Waste-classification",
+   "date": "2025-06-21",
+   "lane": 2,
+   "lang": "Python",
+   "about": "Image classifier for electronic waste, on EfficientNetV2",
+   "url": "https://github.com/IncognitoQuack/E-Waste-classification",
+   "own": true
+  },
+  {
+   "name": "MASRE",
+   "date": "2025-07-28",
+   "lane": 1,
+   "lang": "Python",
+   "about": "A generate, critique and refine loop for language models",
+   "url": "https://github.com/IncognitoQuack/MASRE",
+   "own": true
+  },
+  {
+   "name": "Learning-companion",
+   "date": "2025-10-08",
+   "lane": 1,
+   "lang": "Python",
+   "about": "Retrieval-backed physics tutor",
+   "url": "https://github.com/IncognitoQuack/Learning-companion",
+   "own": true
+  },
+  {
+   "name": "json2pdf",
+   "date": "2025-10-22",
+   "lane": 6,
+   "lang": "Python",
+   "about": "Turns JSON into readable PDF documents",
+   "url": "https://github.com/IncognitoQuack/json2pdf",
+   "own": true
+  },
+  {
+   "name": "biotech-lead-gen",
+   "date": "2025-12-16",
+   "lane": 1,
+   "lang": "Python",
+   "about": "Agents that find, enrich and rank biotech leads",
+   "url": "https://github.com/IncognitoQuack/biotech-lead-gen",
+   "own": true
+  },
+  {
+   "name": "BeaconMesh",
+   "date": "2025-12-28",
+   "lane": 4,
+   "lang": "JavaScript",
+   "about": "Peer-to-peer messaging with no server, paired by QR code",
+   "url": "https://github.com/IncognitoQuack/BeaconMesh",
+   "own": true
+  },
+  {
+   "name": "claims-care-coordinator",
+   "date": "2026-03-19",
+   "lane": 1,
+   "lang": "Python",
+   "about": "Two agents sharing one ledger for insurance prior authorisation",
+   "url": "https://github.com/IncognitoQuack/claims-care-coordinator",
+   "own": true
+  },
+  {
+   "name": "Research-PoW",
+   "date": "2026-06-10",
+   "lane": 2,
+   "lang": "Python",
+   "about": "Code and results for graph-network and security experiments",
+   "url": "https://github.com/IncognitoQuack/Research-PoW",
+   "own": true
+  },
+  {
+   "name": "fleet-ops-console",
+   "date": "2026-08-14",
+   "lane": 6,
+   "lang": "Go",
+   "about": "Live fleet dispatch: Go, Angular, PostgreSQL and WebSockets",
+   "url": "https://github.com/IncognitoQuack/fleet-ops-console",
+   "own": true
+  },
+  {
+   "name": "Order-Sync-Service",
+   "date": "2026-08-14",
+   "lane": 6,
+   "lang": "TypeScript",
+   "about": "Shopify orders synced to a warehouse app",
+   "url": "https://github.com/IncognitoQuack/Order-Sync-Service",
+   "own": true
+  },
+  {
+   "name": "k8s-failure-harness",
+   "date": "2026-08-22",
+   "lane": 4,
+   "lang": "Python",
+   "about": "Breaks a Kubernetes cluster on purpose and verifies the repair",
+   "url": "https://github.com/IncognitoQuack/k8s-failure-harness",
+   "own": true
+  },
+  {
+   "name": "tf-policy-analyzer",
+   "date": "2026-08-22",
+   "lane": 4,
+   "lang": "Python",
+   "about": "Finds Terraform misconfigurations before a plan is run",
+   "url": "https://github.com/IncognitoQuack/tf-policy-analyzer",
+   "own": true
+  },
+  {
+   "name": "google/googletest-rust",
+   "date": "2026-09-03",
+   "lane": 4,
+   "lang": "Rust",
+   "about": "Test assertions for Rust",
+   "url": "https://github.com/google/googletest-rust/pull/838",
+   "own": false
+  },
+  {
+   "name": "duckduckgo/privacy-test-pages",
+   "date": "2026-09-04",
+   "lane": 3,
+   "lang": "HTML",
+   "about": "Browser privacy test suite",
+   "url": "https://github.com/duckduckgo/privacy-test-pages/pull/460",
+   "own": false
+  },
+  {
+   "name": "SAP/cloud-sdk-js",
+   "date": "2026-09-05",
+   "lane": 4,
+   "lang": "TypeScript",
+   "about": "Enterprise cloud connectivity",
+   "url": "https://github.com/SAP/cloud-sdk-js/pull/6948",
+   "own": false
+  },
+  {
+   "name": "google-deepmind/mujoco",
+   "date": "2026-09-08",
+   "lane": 0,
+   "lang": "C",
+   "about": "Physics simulation for robotics",
+   "url": "https://github.com/google-deepmind/mujoco/pull/3564",
+   "own": false
+  },
+  {
+   "name": "apple/swift-asn1",
+   "date": "2026-09-09",
+   "lane": 3,
+   "lang": "Swift",
+   "about": "ASN.1 encoding for certificates",
+   "url": "https://github.com/apple/swift-asn1/pull/132",
+   "own": false
+  },
+  {
+   "name": "lichess-org/stockfish-web",
+   "date": "2026-09-17",
+   "lane": 6,
+   "lang": "C++",
+   "about": "Chess engine compiled to WebAssembly",
+   "url": "https://github.com/lichess-org/stockfish-web/pull/35",
+   "own": false
+  },
+  {
+   "name": "google-parfait/jax_privacy",
+   "date": "2026-09-19",
+   "lane": 3,
+   "lang": "Python",
+   "about": "Differentially private training in JAX",
+   "url": "https://github.com/google-parfait/jax_privacy/pull/398",
+   "own": false
+  },
+  {
+   "name": "google-research/kauldron",
+   "date": "2026-09-21",
+   "lane": 2,
+   "lang": "Python",
+   "about": "Research library for training models",
+   "url": "https://github.com/google-research/kauldron/pull/1535",
+   "own": false
+  },
+  {
+   "name": "google/google-toolbox-for-mac",
+   "date": "2026-09-22",
+   "lane": 5,
+   "lang": "Objective-C",
+   "about": "Foundation tools for Mac software",
+   "url": "https://github.com/google/google-toolbox-for-mac/pull/616",
+   "own": false
+  },
+  {
+   "name": "qdrant/qdrant-client",
+   "date": "2026-09-23",
+   "lane": 4,
+   "lang": "Python",
+   "about": "Vector search client",
+   "url": "https://github.com/qdrant/qdrant-client/pull/1474",
+   "own": false
+  },
+  {
+   "name": "mobilityhouse/ocpp",
+   "date": "2026-09-23",
+   "lane": 4,
+   "lang": "Python",
+   "about": "Protocol for electric-vehicle chargers",
+   "url": "https://github.com/mobilityhouse/ocpp/pull/778",
+   "own": false
+  },
+  {
+   "name": "potpie-ai/potpie",
+   "date": "2026-10-27",
+   "lane": 1,
+   "lang": "Python",
+   "about": "Code-aware engineering agents",
+   "url": "https://github.com/potpie-ai/potpie/pull/1117",
+   "own": false
+  },
+  {
+   "name": "Strokebook",
+   "date": "2026-11-15",
+   "lane": 5,
+   "lang": "Swift",
+   "about": "Mac handwriting notebook for pen tablets",
+   "url": "https://github.com/IncognitoQuack/Strokebook",
+   "own": true
+  },
+  {
+   "name": "errordep",
+   "date": "2026-11-17",
+   "lane": 1,
+   "lang": "Python",
+   "about": "How independent a panel of LLM judges really is",
+   "url": "https://github.com/IncognitoQuack/errordep",
+   "own": true
+  },
+  {
+   "name": "holdlog",
+   "date": "2026-11-17",
+   "lane": 1,
+   "lang": "Python",
+   "about": "A tamper-evident ledger for test-set reuse",
+   "url": "https://github.com/IncognitoQuack/holdlog",
+   "own": true
+  },
+  {
+   "name": "toolproof",
+   "date": "2026-11-18",
+   "lane": 3,
+   "lang": "Python",
+   "about": "Exhaustive checks of an AI agent's permission rules",
+   "url": "https://github.com/IncognitoQuack/toolproof",
+   "own": true
+  },
+  {
+   "name": "fingerprint-lab",
+   "date": "2026-11-22",
+   "lane": 3,
+   "lang": "TypeScript",
+   "about": "TLS, HTTP/2 and QUIC client fingerprinting",
+   "url": "https://github.com/IncognitoQuack/fingerprint-lab",
+   "own": true
+  },
+  {
+   "name": "harvest",
+   "date": "2026-11-22",
+   "lane": 4,
+   "lang": "TypeScript",
+   "about": "Resumable bulk fetching with a full audit",
+   "url": "https://github.com/IncognitoQuack/harvest",
+   "own": true
+  },
+  {
+   "name": "socialfetch-profile-sync",
+   "date": "2026-11-22",
+   "lane": 4,
+   "lang": "TypeScript",
+   "about": "Resumable, auditable profile-metrics sync",
+   "url": "https://github.com/IncognitoQuack/socialfetch-profile-sync",
+   "own": true
+  },
+  {
+   "name": "missing-words",
+   "date": "2026-11-26",
+   "lane": 1,
+   "lang": "Python",
+   "about": "What one token can hold in Gemma 4",
+   "url": "https://github.com/IncognitoQuack/missing-words",
+   "own": true
+  },
+  {
+   "name": "halcyon",
+   "date": "2026-12-17",
+   "lane": 5,
+   "lang": "Rust",
+   "about": "Finds the weak link in a Wi-Fi connection",
+   "url": "https://github.com/IncognitoQuack/halcyon",
+   "own": true
+  },
+  {
+   "name": "refill",
+   "date": "2026-12-30",
+   "lane": 1,
+   "lang": "Python",
+   "about": "Trivia and puzzles checked before anyone plays them",
+   "url": "https://github.com/IncognitoQuack/refill",
+   "own": true
+  },
+  {
+   "name": "fortran-lang/stdlib",
+   "date": "2026-12-30",
+   "lane": 0,
+   "lang": "Fortran",
+   "about": "Fortran standard library",
+   "url": "https://github.com/fortran-lang/stdlib/pull/1289",
+   "own": false
+  },
+  {
+   "name": "vgvassilev/clad",
+   "date": "2026-12-30",
+   "lane": 0,
+   "lang": "C++",
+   "about": "Automatic differentiation for C++",
+   "url": "https://github.com/vgvassilev/clad/pull/2705",
+   "own": false
+  },
+  {
+   "name": "orbitcert",
+   "date": "2026-12-31",
+   "lane": 0,
+   "lang": "Lean",
+   "about": "Kernel-checked prime-factor certificates",
+   "url": "https://github.com/IncognitoQuack/orbitcert",
+   "own": true
+  }
+ ]
+}

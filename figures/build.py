@@ -1,4 +1,4 @@
-"""Draws the three figures in the profile README, in light and dark versions.
+"""Draws the four figures in the profile README, in light and dark versions.
 
 Nothing here is decorative data. The squaring graph is computed from scratch, the bit
 patterns come from real integer arithmetic, and the accuracies are read from the raw
@@ -24,8 +24,10 @@ from fontTools.ttLib import TTFont
 
 HERE = Path(__file__).resolve().parent
 THEMES = {
-    "dark": dict(ink="#e6edf3", muted="#9aa4af", faint="#3a424c", node="#7f93ad", accent="#ff8f5a", warm="#ffd9c2", cool="#dbe9ff", aura=.34),
-    "light": dict(ink="#1f2328", muted="#59636e", faint="#cdd5dd", node="#62789a", accent="#c43e0c", warm="#8f2f0c", cool="#17345f", aura=.13),
+    "dark": dict(ink="#e6edf3", muted="#9aa4af", faint="#3a424c", node="#7f93ad", accent="#ff8f5a", warm="#ffd9c2", cool="#dbe9ff", aura=.34,
+                 violet="#c79bd6", blue="#79a8f0", page="#0d1117"),
+    "light": dict(ink="#1f2328", muted="#59636e", faint="#cdd5dd", node="#62789a", accent="#c43e0c", warm="#8f2f0c", cool="#17345f", aura=.13,
+                  violet="#85459b", blue="#2f62b5", page="#ffffff"),
 }
 
 
@@ -373,6 +375,83 @@ def rules(theme, type_):
                "formats, five do not, and two control tables with no rule stay below one percent.", css, body)
 
 
+# ---------------------------------------------------------------- 4. the range of the work, as a score
+
+def score(theme, type_):
+    data = json.loads((HERE.parent / "docs/projects.json").read_text())
+    lanes, work = data["lanes"], data["projects"]
+    assert [p["date"] for p in work] == sorted(p["date"] for p in work)
+    assert (len(work), sum(p["own"] for p in work), len(lanes)) == (44, 30, 7)
+    assert {p["lane"] for p in work} == set(range(7))
+
+    c, loop, W, H = theme, 20, 960, 560
+    left, right, top, gap = 332, 932, 52, 70
+    X = lambda i: left + i * (right - left) / (len(work) - 1)
+    Y = lambda k: top + k * gap
+    play = 14.5
+    css, body = "", ""
+    defs = (f'<linearGradient id="h" gradientUnits="userSpaceOnUse" x1="0" y1="{Y(0)}" x2="0" y2="{Y(6)}">'
+            f'<stop offset="0" stop-color="{c["accent"]}"/><stop offset=".5" stop-color="{c["violet"]}"/>'
+            f'<stop offset="1" stop-color="{c["blue"]}"/></linearGradient>')
+
+    # One line through every project in the order it began, and the distance along it to each note.
+    pts = [(X(i), Y(p["lane"])) for i, p in enumerate(work)]
+    d, at = f"M{pts[0][0]:.1f} {pts[0][1]}", [0.0]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        m = (x0 + x1) / 2
+        d += f"C{m:.1f} {y0} {m:.1f} {y1} {x1:.1f} {y1}"
+        q = [((1 - t) ** 3 * x0 + 3 * (1 - t) ** 2 * t * m + 3 * (1 - t) * t * t * m + t ** 3 * x1,
+              ((1 - t) ** 3 + 3 * (1 - t) ** 2 * t) * y0 + (3 * (1 - t) * t * t + t ** 3) * y1)
+             for t in (j / 40 for j in range(41))]
+        at.append(at[-1] + sum(math.dist(a, b) for a, b in zip(q, q[1:])))
+    total = at[-1]
+    when = [1 + play * a / total for a in at]
+
+    for k, name in enumerate(lanes):
+        body += f'<path d="M{left - 14} {Y(k)}H{W - 12}" stroke="{c["faint"]}" stroke-width="1"/>'
+        body += type_(name, left - 30, Y(k) + 9, 27, c["ink"], "end")
+    years, seen = "", None
+    for i, p in enumerate(work):
+        if p["date"][:4] != seen:
+            seen = p["date"][:4]
+            x = X(i) - (7 if i else 0)
+            if i:
+                years += f'<path d="M{x:.1f} {Y(0) - 26}V{Y(6) + 26}" stroke="{c["faint"]}" stroke-dasharray="2 6" stroke-width="1.4"/>'
+            years += type_(seen, x + (4 if i else -6), Y(6) + 62, 25, c["muted"])
+    body += years
+
+    defs += f'<path id="l" d="{d}"/>'
+    body += '<use href="#l" fill="none" stroke="url(#h)" stroke-width="2" opacity=".35"/>'
+    L = f"{total:.0f}"
+    css += f".ln{{stroke-dasharray:{L} {L};animation:ln {loop}s linear infinite}}"
+    css += frames("ln", [(0, f"stroke-dashoffset:{L};opacity:1"), (1, f"stroke-dashoffset:{L}"),
+                         (1 + play, "stroke-dashoffset:0"), (loop - 1, "stroke-dashoffset:0;opacity:1"),
+                         (loop, "stroke-dashoffset:0;opacity:0")], loop)
+    for wide, op in ((11, .12), (6, .2), (2.6, 1)):
+        body += (f'<g opacity="{op}"><use href="#l" class="ln" fill="none" stroke="url(#h)" stroke-width="{wide}" '
+                 'stroke-linejoin="round"/></g>')
+    # The comet at the head of the line: a short dash that keeps pace with it.
+    css += f".co{{stroke-dasharray:26 {L};animation:co {loop}s linear infinite}}"
+    css += frames("co", [(0, "stroke-dashoffset:26;opacity:0"), (.95, "stroke-dashoffset:26;opacity:0"),
+                         (1, "stroke-dashoffset:26;opacity:1"), (1 + play, f"stroke-dashoffset:{26 - total:.0f};opacity:1"),
+                         (1.4 + play, f"stroke-dashoffset:{26 - total:.0f};opacity:0"),
+                         (loop, f"stroke-dashoffset:{26 - total:.0f};opacity:0")], loop)
+    body += f'<use href="#l" class="co" fill="none" stroke="{c["ink"]}" stroke-width="4.5" stroke-linecap="round"/>'
+
+    # Every note rings once as the line reaches it. Solid: my own. Open: a patch for someone else's project.
+    css += (f".r{{opacity:0;transform-box:fill-box;transform-origin:center;animation:r {loop}s ease-out infinite both}}"
+            "@keyframes r{0%{opacity:.95;transform:scale(.25)}7%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}")
+    for (x, y), p, t in zip(pts, work, when):
+        body += (f'<circle class="r" style="animation-delay:{t:.2f}s" cx="{x:.1f}" cy="{y}" r="27" fill="none" '
+                 'stroke="url(#h)" stroke-width="3"/>')
+        look = 'fill="url(#h)"' if p["own"] else f'fill="{c["page"]}" stroke="url(#h)" stroke-width="2.8"'
+        body += f'<circle cx="{x:.1f}" cy="{y}" r="{6.6 if p["own"] else 5.6}" {look}/>'
+    return svg(W, H, "Forty-four projects across seven fields, in the order they began",
+               "A line runs left to right through 44 projects from 2024 to 2026, moving between " + ", ".join(lanes).lower().replace("&", "and")
+               + ". Solid notes are my own projects, open notes are patches for other people's.",
+               css, f"<defs>{defs}</defs>{body}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--font", required=True)
@@ -380,7 +459,7 @@ if __name__ == "__main__":
     ap.add_argument("--math", required=True)
     a = ap.parse_args()
     type_ = Type(a.font, a.italic, a.math)
-    for name, draw in (("squaring", squaring), ("signbit", signbit), ("rules", rules)):
+    for name, draw in (("squaring", squaring), ("signbit", signbit), ("rules", rules), ("range", score)):
         for mode, theme in THEMES.items():
             out = HERE / f"{name}-{mode}.svg"
             out.write_text(draw(theme, type_))
