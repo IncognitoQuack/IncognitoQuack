@@ -1,5 +1,3 @@
-# Sanjit Mathur
-
 I work across formal proof, machine learning and systems software. The subjects vary; the standard is the same: a result should be something another person can check.
 
 <a href="https://incognitoquack.github.io/IncognitoQuack/#p=641&b=2">
